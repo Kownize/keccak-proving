@@ -60,7 +60,7 @@ This track aims to certify in Lean 4 that a stated representation or arithmetiza
 | Component | Pin |
 | --- | --- |
 | Track policy | `.open-math/open-policy.json` (version 7, SHA-256 `17f7d25457629c32bb42468c3f573a492fb2d72f81e4b1fd6d9e46575bc386f5`) |
-| Protocol commit | `8d3b7a3bc0db159186cd0303b74136c431e78bcb` (`serialized-kernels-v1`, `ResearchV6` with paged `V5` inheritance) |
+| Protocol commit | `655be451377981d57376876837ac25646b4570f3` (`serialized-kernels-v1`, `ResearchV6` with paged `V5` inheritance) |
 | Lean toolchain | `leanprover/lean4:v4.36.0` (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`) |
 | Mathlib | `leanprover-community/mathlib4` @ `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` |
 | Allowed axioms | `propext`, `Classical.choice`, `Quot.sound` (no `sorry`, no `native_decide`, no `bv_decide` axioms) |
