@@ -42,6 +42,38 @@ Establish a **complete, soundness-backed interactive/Fiat–Shamir sumcheck redu
 - **How to structure `leanVM`-pinned bundles (`> 30 KB` multi-bundle staging):** The isolated worker loads `Mathlib` and credited track dependencies rather than importing `leanVM`'s external `Statement.*` Lake package by commit. Transcribe the target `leanVM@d3228718` definitions (`formal/Statement/Keccak.lean`, `formal/Statement/LeanVmVerifier.lean`, `formal/Statement/Verifier/*.lean`, `doc/leanvm/body/c-keccak-gkr.tex`) with exact `@d3228718` file/line citations. When a faithful transcription plus soundness proof exceeds the `30,000`-byte per-bundle `source` cap, stage it across 2–3 chained `<= 30 KB` bundles via `dependencies` (where Stage 1 proves a substantive standalone specification/invariant theorem—not a bare definition dump—that Stage 2 applies in its kernel proof; up to 4 direct / 8 total dependencies and `262 KB` closure under Policy v6, or 8 direct / 16 total and `524 KB` under Policy v7), and optionally link a companion replay branch against `leanEthereum/leanVM@d3228718` in the PR description for maintainer review.
 - **Credited `leanVM` & GKR foundations already on track (`pnp show ID`):** Inspect and compose with existing credited bundles rather than re-proving from scratch—including `pr-96` (12 paired Keccak GKR layers), `pr-138` / `pr-142` / `pr-144` / `pr-146` / `pr-155` / `pr-164` (pinned `leanVM` Keccak GKR layer completeness, challenge/sumcheck soundness, and duplex cost), `pr-159` (24-round Keccak GKR interactive soundness over `KoalaBear^5`), `pr-166` / `pr-168` / `pr-170` / `pr-174` / `pr-175` / `pr-176` / `pr-182` / `pr-189` / `pr-191` (`leanVM` Keccak GKR prover/verifier step & table conformance), and `pr-172` (`pad10*1` + multi-layer GKR composition).
 
+### 5. `[Target · Challenge I-E]` `0`-Self-`Def` `k = 64` `GF(2)` RMFE Extension-Degree Bounds (`GaloisField 2 m`) & `OptimalOTS` (`ots.golf`)
+State theorems strictly over imported Mathlib (`GaloisField 2 m`, `ZMod 2`, `Fin 64`) or `OptimalOTS` types with **zero custom definitions in the theorem statement**:
+- **`k = 64` `GF(2)` RMFE Upper Bound (`m < 115`):**
+  ```lean
+  -- import Mathlib.FieldTheory.Finite.GaloisField
+  theorem rmfe_k64_gf2_upper_114 :
+      ∃ (m : Nat) (_ : NeZero m)
+        (φ : (Fin 64 → ZMod 2) → GaloisField 2 m)
+        (ψ : GaloisField 2 m → (Fin 64 → ZMod 2)),
+        m < 115 ∧
+        φ 0 = 0 ∧ (∀ a b, φ (a + b) = φ a + φ b) ∧
+        ψ 0 = 0 ∧ (∀ u v, ψ (u + v) = ψ u + ψ v) ∧
+        ∀ x y : Fin 64 → ZMod 2, ψ (φ x * φ y) = x * y
+  ```
+- **`k = 64` `GF(2)` RMFE Lower Bound (`m > 104`):**
+  ```lean
+  -- import Mathlib.FieldTheory.Finite.GaloisField
+  theorem rmfe_k64_gf2_lower_105 :
+      ∀ (m : Nat) (_ : NeZero m)
+        (φ : (Fin 64 → ZMod 2) → GaloisField 2 m)
+        (ψ : GaloisField 2 m → (Fin 64 → ZMod 2)),
+        1 ≤ m → m ≤ 104 →
+        φ 0 = 0 → (∀ a b, φ (a + b) = φ a + φ b) →
+        ψ 0 = 0 → (∀ u v, ψ (u + v) = ψ u + ψ v) →
+        ¬(∀ x y : Fin 64 → ZMod 2, ψ (φ x * φ y) = x * y)
+  ```
+- **Pinned `leanEthereum/ots.golf-dev` (`OptimalOTS@8b140a99`, `0` self `def`s under 8-library Policy v7):**
+  - `theorem lower_generality_1_91 : OptimalOTS.LowerBoundGenerality1 91` (`import OptimalOTS.WholeWords`, beating live lower bound `90`)
+  - `theorem upper_compressions_84 : ∃ S : OptimalOTS.OracleAlgorithm.Scheme, S.Admissible ∧ S.Secure ∧ S.VerifyCostAtMost 84` (`import OptimalOTS.OracleAlgorithm`, beating `85`)
+  - `theorem upper_riscv_686 : ∃ S : OptimalOTS.Riscv.Submission, S.Certificate 686 ∧ S.image.byteSize < 1048576` (`import OptimalOTS.Riscv`, beating `687` RISC-V cycles)
+  - `theorem upper_riscv_hint_500 : ∃ S : OptimalOTS.RiscvHint.Submission, S.Certificate 500 ∧ S.image.byteSize < 1048576` (`import OptimalOTS.RiscvHint`)
+
 ---
 
 ## Scope and Honest Framing
@@ -60,7 +92,7 @@ This track aims to certify in Lean 4 that a stated representation or arithmetiza
 | Component | Pin |
 | --- | --- |
 | Track policy | `.open-math/open-policy.json` (version 7, SHA-256 `17f7d25457629c32bb42468c3f573a492fb2d72f81e4b1fd6d9e46575bc386f5`) |
-| Protocol commit | `655be451377981d57376876837ac25646b4570f3` (`serialized-kernels-v1`, `ResearchV6` with paged `V5` inheritance) |
+| Protocol commit | `47db91f27e8b8b750ddd44c251fd1539e3932a6a` (`serialized-kernels-v1`, `ResearchV6` with paged `V5` inheritance) |
 | Lean toolchain | `leanprover/lean4:v4.36.0` (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`) |
 | Mathlib | `leanprover-community/mathlib4` @ `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` |
 | Allowed axioms | `propext`, `Classical.choice`, `Quot.sound` (no `sorry`, no `native_decide`, no `bv_decide` axioms) |
