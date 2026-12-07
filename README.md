@@ -7,7 +7,7 @@
 - [`MuncleUscles/pq-ratchets`](https://github.com/MuncleUscles/pq-ratchets) — **NEW · No Lean required:** equivalence-checked EVM bytecode (`ML-DSA`, `ETHFALCON`, `SPHINCS+`, `WHIR`) & 24-round `Keccak` AND-gate circuit ratchets (`Policy v8`)
 - [`MuncleUscles/pq-evm-blueprints`](https://github.com/MuncleUscles/pq-evm-blueprints) — `EthLib` + `QROM` + `revm` verifiers, verifiable randomness & hybrid accounts (`Policy v7`)
 - [`MuncleUscles/post-quantum-signatures`](https://github.com/MuncleUscles/post-quantum-signatures) — `SPHINCS-` / `XMSS` byte & gas floors, `<= 50k`-hash hardware-wallet profiles (`Policy v6`)
-- [`MuncleUscles/keccak-proving`](https://github.com/MuncleUscles/keccak-proving) *(this repo)* — `Keccak-f[1600]` circuit bounds, RMFE packings & GKR cost bounds (`Policy v6`)
+- [`MuncleUscles/keccak-proving`](https://github.com/MuncleUscles/keccak-proving) *(this repo)* — `Keccak-f[1600]` circuit bounds, RMFE packings & GKR cost bounds (`Policy v7`, `ResearchV6`)
 - [`MuncleUscles/verified-ethereum`](https://github.com/MuncleUscles/verified-ethereum) — `leanVM`, `EthLib` & PQ EIP conformance/soundness (`Policy v6`)
 
 > **Wave 3 `>= 128`-Bit EVM Verifier & Blueprints Track Now Open:** For executable `revm` + `Policy v7` (`EthLib`, `PolyFun`, `VCVio`) batch verifier reductions pushing `128`-bit `EIP-8288 + leanPCS` (`WHIR` over `KoalaBear^5`) gas from `6,644,467` (`MCA-128`, $B^* = 266$) / `10,759,524` (`Johnson-128`, $B^* = 431$) down to `<= 1,500,000` gas ($B^* \le 64$), submit to [**`MuncleUscles/pq-evm-blueprints`**](https://github.com/MuncleUscles/pq-evm-blueprints). Full 24-round `Keccak-f[1600]` `< 38,400` `AND` upper bounds (`Goal10`), multi-round `> 1,602` `AND` lower bounds, sharp `d*(32)` RMFE width bounds, and `pad10*1` / sumcheck circuit proofs continue right here on `keccak-proving`!
@@ -59,8 +59,8 @@ This track aims to certify in Lean 4 that a stated representation or arithmetiza
 
 | Component | Pin |
 | --- | --- |
-| Track policy | `.open-math/open-policy.json` (version 6, SHA-256 `2016e8845a707e5d6fe5c01ae59dd43fc9eb2e1cc675aaae92accdd8bb7f8722`) |
-| Protocol commit | `a2a28236abd2f4f91cd637333a4c75b36e625b31` (`serialized-kernels-v1`) |
+| Track policy | `.open-math/open-policy.json` (version 7, SHA-256 `17f7d25457629c32bb42468c3f573a492fb2d72f81e4b1fd6d9e46575bc386f5`) |
+| Protocol commit | `8d3b7a3bc0db159186cd0303b74136c431e78bcb` (`serialized-kernels-v1`, `ResearchV6` with paged `V5` inheritance) |
 | Lean toolchain | `leanprover/lean4:v4.36.0` (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`) |
 | Mathlib | `leanprover-community/mathlib4` @ `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` |
 | Allowed axioms | `propext`, `Classical.choice`, `Quot.sound` (no `sorry`, no `native_decide`, no `bv_decide` axioms) |
