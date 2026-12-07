@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "problem": "keccak-proving",
   "repository": "MuncleUscles/keccak-proving",
   "branch": "research",
@@ -11,10 +11,32 @@
     "Quot.sound"
   ],
   "admission": "open",
-  "notes": "The isolated Lean and Mathlib verifier checks the exact submitted theorem, definitions and dependencies. GenLayer decides relevance, attribution and nontransferable research credit under this objective. Written research notes receive nonformal review.",
+  "notes": "The isolated Lean, Mathlib and reviewed Policy v7 upstream library verifier checks the exact submitted theorem, definitions and dependencies across six independent kernels. GenLayer decides relevance, attribution and nontransferable research credit under this objective. Written research notes receive nonformal review.",
   "mathlib": {
     "repository": "leanprover-community/mathlib4",
     "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
   },
+  "libraries": [
+    {
+      "prefix": "EthLib",
+      "repository": "ethereum/EthLib",
+      "commit": "212d502f4cdecf59985e427a7c31e5a623be5416"
+    },
+    {
+      "prefix": "VCVio",
+      "repository": "Verified-zkEVM/VCVio",
+      "commit": "de1c84d6a948a3f7f6b379d94dd4358904188b34"
+    },
+    {
+      "prefix": "QuantumFoundations",
+      "repository": "lean-crypto-foundations/QuantumFoundations",
+      "commit": "5ecbeec205ce3e9e4a5b7cb900c181884856ba19"
+    },
+    {
+      "prefix": "PolyFun",
+      "repository": "Verified-zkEVM/PolyFun",
+      "commit": "7f64d8b21a0e52d5f84b1a9477e9e65e44edf429"
+    }
+  ],
   "checker": "serialized-kernels-v1"
 }

@@ -1,15 +1,15 @@
 {
   "chainId": 61999,
-  "contract": "0xBD4bFF8d5e2ff43B591c5CBE237d80b10bF7A190",
-  "deployer": "0x38798DD68546cf207469B4aee65a63280825497e",
-  "deploymentTx": "0x221d4145c5de4440b598e41311a3ee5214ab1eab6369006ddb3623dd9d0d49a5",
+  "contract": "0xa14BcBC731D48537d4286E64241C1Bf352c3A2dC",
+  "deployer": "0xCf2497c49C2eb7702515757ED0B7aff97aCdcF51",
+  "deploymentTx": "0xaacc51fe743013f7f6c534895f5f96cea0daf34059f962338c5b56dac824df4b",
   "codeHash": "8a843bb389bb19dfe9eab000a132934428b01ea2eeeeb9ea4e9d0c96bb347370",
   "config": {
     "version": "wallet-intake-v1",
     "problem": "keccak-proving",
     "repository": "MuncleUscles/keccak-proving",
-    "ledger": "0x62Ac110535aC79309DD82E7aFA2Ca8457a7a3760",
-    "policy": "2016e8845a707e5d6fe5c01ae59dd43fc9eb2e1cc675aaae92accdd8bb7f8722"
+    "ledger": "0x5c9f2B131E83bA4C9E55574289dD4bDCDDc61140",
+    "policy": "17f7d25457629c32bb42468c3f573a492fb2d72f81e4b1fd6d9e46575bc386f5"
   },
-  "clientCommit": "339cb10a73aeb16bf62be51aa0bae3c1368d6a9c"
+  "clientCommit": "8d3b7a3bc0db159186cd0303b74136c431e78bcb"
 }
