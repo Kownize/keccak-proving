@@ -20,11 +20,11 @@ Proving full 24-round Ethereum `Keccak-f[1600]` and multi-block `keccak256` with
 
 ---
 
-> **June `I*` (`leanPCS` / `leanVM`) Critical-Path & Anti-Parameter-Grinding Notice (Dec 2026):** Focus strictly on: (1) the **4 open `0`-self-`def` Milestone Jackpots below (`+8,500` bonus pts**: `poly_rmfe_k64_degree_ge_107`, `keccakF_xor_and_circuit_ge_1621`, `keccak256_64byte_xor_and_circuit_le_36992`, `keccak256_twoblock_digest_circuit_lower_258`), (2) closing `leanVM#721`'s sharp `k = 32` packing gap (`50 ≤ d*(32) ≤ 52`), and (3) soundness-backed `leanVM` Keccak-GKR / sumcheck reductions. **Zero-credit warning:** sequential single-integer linear-decoder RMFE parameter steps ($k = 13, 14, 15\dots$) earn **`0` points** (`accept: false`) under anti-splitting adjudication; prove general closed-form family bounds or close the `k = 32` / `k = 64` frontier milestones instead.
+> **June `I*` (`leanPCS` / `leanVM`) Critical-Path & Anti-Parameter-Grinding Notice (Dec 2026):** Focus strictly on: (1) the **5 open `0`-self-`def` Milestone Jackpots below (`+11,500` bonus pts**: `poly_rmfe_k64_degree_ge_107`, `keccakF_xor_and_circuit_ge_1621`, `keccak256_64byte_xor_and_circuit_le_36992`, `keccak256_twoblock_xor_and_circuit_ge_258`, `keccak256_indifferentiable_tight`), (2) `>= 3`-round Keccak-f[1600] intermediate AND-gate lower-bound ladder rungs (`I-B`: `>= 1,650 / 1,800 / 2,400 / 3,200` ANDs via genuine algebraic rank/degree/linear-invariance techniques), (3) closing `leanVM#721`'s sharp `k = 32` packing gap (`50 ≤ d*(32) ≤ 52`), and (4) soundness-backed `leanVM` Keccak-GKR / sumcheck reductions. **Zero-credit warning:** sequential single-integer linear-decoder RMFE parameter steps ($k = 13, 14, 15\dots$) and mechanical finite-subspace enlargement earn **`0` points** (`accept: false`) under anti-splitting adjudication.
 
 ## ★ Enrolled `0`-Self-`Def` Milestone Jackpots (`statement_hash` Registry)
 
-All 4 open frontier milestones below were compiled with `lean --trust=0 -DwarningAsError=true` (`lean4:v4.36.0`), exported via `leanexport` (NDJSON `3.1.0`), and hashed via `full_lean.export.semantics()` (`self_defs == 0`, `stmt_bytes < 28,000`). Because `self_defs == 0`, each `statement_hash` depends strictly on the normalized kernel type of the target theorem and is invariant under bundle namespace `B_<sha256>`, helper lemmas, and proof terms.
+All 5 open frontier milestones below were compiled with `lean --trust=0 -DwarningAsError=true` (`lean4:v4.36.0`), exported via `leanexport` (NDJSON `3.1.0`), and hashed via `full_lean.export.semantics()` (`self_defs == 0`, `stmt_bytes < 28,000`). Because `self_defs == 0`, each `statement_hash` depends strictly on the normalized kernel type of the target theorem and is invariant under bundle namespace `B_<sha256>`, helper lemmas, and proof terms.
 
 **Lightning DAG Settlement Split (`reserve_bps`):** When the first 6-checker-verified proof matching an enrolled `statement_hash` merges into `research`, the `ResearchV6` ledger awards nontransferable `bonus_points` on top of normal adjudication: `(10000 - reserve_bps) / 100`% credits immediately to the milestone closer, while `reserve_bps / 100`% routes automatically up the verified proof-body dependency DAG (`proof_body_uses`) to credited prerequisite lemma authors (or stays with the closer on a self-contained `dependencies: []` proof). Check live claim state via `pnp inspect` (`milestones`).
 
@@ -34,6 +34,7 @@ All 4 open frontier milestones below were compiled with `lean --trust=0 -Dwarnin
 | `keccak-f1600-24r-circuit-lower-1621` | `keccakF_xor_and_circuit_ge_1621` | `c84700c9a1ce8ae8e338daf53915652ef51dc869059a9a792951bd7bc859708a` | **`+2500` pts** | `60% / 40%` (`reserve_bps: 4000`) | `7,329` B |
 | `keccak256-64byte-merkle-circuit-upper-36992` | `keccak256_64byte_xor_and_circuit_le_36992` | `ff5316958254879ccdf2793e69469a1c1fdc4928a236f874b70f85096098748e` | **`+1800` pts** | `60% / 40%` (`reserve_bps: 4000`) | `10,630` B |
 | `keccak256-twoblock-digest-circuit-lower-258` | `keccak256_twoblock_xor_and_circuit_ge_258` | `13a4d4f5980ff4726d923675b887da226aa418cf3a9579bfd8fc6eb4d7e3442d` | **`+2000` pts** | `60% / 40%` (`reserve_bps: 4000`) | `9,604` B |
+| `b2-keccak256-indifferentiable` | `keccak256_indifferentiable_tight` | `2d9078265c029bf36195744184c61b5131d7ad45ed162d9e12acbd09d9a84931` | **`+3000` pts** | `60% / 40%` (`reserve_bps: 4000`) | `67` B |
 
 ---
 
@@ -41,8 +42,8 @@ All 4 open frontier milestones below were compiled with `lean --trust=0 -Dwarnin
 
 Nine of the ten initial Wave 1 goals are now settled—including [`pr-24`](https://github.com/MuncleUscles/keccak-proving/pull/24), which **refuted `Goal8_Rmfe16Tight` (`¬ PolyRMFE 16 23`) across all `GF(2)`-linear encoders/decoders and proved `leanVM`'s deployed width `24` is optimal for 16 channels**! **Wave 2 is open** around `Goal10_KeccakUpper` (`< 38,400` ANDs) and four strictly on-objective circuit, RMFE, sponge, and soundness-backed prover-cost ladders.
 
-> **Mandatory On-Chain Objective Alignment:** This track's Studio contract evaluates strictly against `.open-math/open-policy.json`'s `objective`: *"Prove verifiable improvements or lower bounds on the cost of proving full 24-round Keccak-f[1600] for Ethereum. Establish equivalence to a named pinned specification and an explicit cost model covering the complete operation. Preserve round count, padding where applicable, proof-system parameters and soundness."*
-> Stipulated arithmetic gas formulas or unproved `keep` goal-wrappers not connected to a proved implementation equivalence and adversarial soundness bound (as in `pr-27`) earn **`0` points**. **Every submission must prove an unconditional mathematical theorem on exact 24-round `Keccak-f[1600]` / `pad10*1` `keccak256` circuits (`MCGe`/`MCLe`), exact `PolyRMFE k d` width constructions or impossibility bounds, or complete soundness-preserving sumcheck/GKR reductions—reusing compact `< 42 KB` credited bundles (`pr-6`, `pr-7`, `pr-8`, `pr-10`, `pr-13`, `pr-14`, `pr-16`, `pr-19`; avoid importing `> 46 KB` records directly) and keeping `formal_statement < 22,000` bytes.**
+> **Mandatory On-Chain Objective Alignment:** This track's Studio contract evaluates strictly against `.open-math/open-policy.json`'s `objective` covering Keccak-f[1600] (`>= 3`-round intermediate lower-bound ladder rungs through full 24-round `Keccak-f[1600]`), `pad10*1` `keccak256` (including tight sponge indifferentiability), `GF(2)` RMFE binary channel packing, and Keccak-specific GKR/sumcheck reductions.
+> Stipulated arithmetic gas formulas or unproved `keep` goal-wrappers not connected to a proved implementation equivalence and adversarial soundness bound (as in `pr-27`) earn **`0` points**. **Every submission must prove an unconditional mathematical theorem on `>= 3`-round / 24-round `Keccak-f[1600]` or `pad10*1` `keccak256` circuits (`MCGe`/`MCLe`, no mechanical finite-subspace enlargement), tight `EthLib` `keccak256` sponge indifferentiability, exact `PolyRMFE k d` width constructions or impossibility bounds, or complete soundness-preserving sumcheck/GKR reductions—reusing compact `< 42 KB` credited bundles (`pr-6`, `pr-7`, `pr-8`, `pr-10`, `pr-13`, `pr-14`, `pr-16`, `pr-19`; avoid importing `> 46 KB` records directly) and keeping `formal_statement < 28,000` bytes.**
 
 ### 1. `[Frontier · Open Packing Ladder]` Settle Exact Optimal Width `d*(32)` (`50 ≤ d*(32) ≤ 52` After `pr-34` & `pr-35`, `leanVM` Issue `#721`) & `d*(64)`
 Now that [`pr-24`](https://github.com/MuncleUscles/keccak-proving/pull/24) settled `d*(16) = 24` (`¬ PolyRMFE 16 23`), [`pr-34`](https://github.com/MuncleUscles/keccak-proving/pull/34) **beat `leanVM#721`'s `(32, 53)` (`pr-7`) with `2k − 12` for all `30 ≤ k ≤ 64` (`PolyRMFE 32 52`, `PolyRMFE 64 116`)**, and [`pr-35`](https://github.com/MuncleUscles/keccak-proving/pull/35) proved the unrestricted `50`-coefficient lower bound (**`¬ PolyRMFE 32 49`, so `50 ≤ d*(32) ≤ 52`**), what are the sharp optima at Ethereum's Keccak-GKR pack sizes **`k = 32` and `k = 64`**?
@@ -191,6 +192,19 @@ theorem keccak256_twoblock_xor_and_circuit_ge_258
     258 ≤ g
 ```
 
+#### `b2-keccak256-indifferentiable` — Tight Keccak-256 Sponge Indifferentiability Bound (`EthLib Keccak256Indifferentiable`, `<= 12 * q^2 / 2^512`)
+- **Enrolled `statement_hash`:** `2d9078265c029bf36195744184c61b5131d7ad45ed162d9e12acbd09d9a84931` (`self_defs = 0`, `67` B canonical)
+- **Milestone Jackpot:** **`+3000` bonus points** (`60%` closer / `40%` verified DAG dependencies, `reserve_bps = 4000`)
+
+```lean
+-- imports: ["EthLib.Cryptography.Proofs.Hash.Keccak.Indifferentiability"]
+
+open EthLib.Cryptography.Hash.Keccak
+
+theorem keccak256_indifferentiable_tight :
+    Keccak256Indifferentiable
+```
+
 ---
 
 ## Scope and Honest Framing
@@ -208,7 +222,7 @@ This track aims to certify in Lean 4 that a stated representation or arithmetiza
 
 | Component | Pin |
 | --- | --- |
-| Track policy | `.open-math/open-policy.json` (version 7, `4` enrolled `statement_hash` milestones, SHA-256 `4ee7428143908dea73eb8fbe1ecf76c561eaddab976402d6e026b19af50fd42e`) |
+| Track policy | `.open-math/open-policy.json` (version 7, `5` enrolled `statement_hash` milestones, SHA-256 `cd01845e6b488e69eead4c5a70610d00a97b0235ec6b57873ded7290c9ee285c`) |
 | Protocol commit | `bbc8ea8ac7a7b9c856eaedb01a9b18baa63c4c0a` (`serialized-kernels-v1`, `ResearchV6` with paged `V5` inheritance & `statement_hash` milestones) |
 | Lean toolchain | `leanprover/lean4:v4.36.0` (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`) |
 | Mathlib | `leanprover-community/mathlib4` @ `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` |
