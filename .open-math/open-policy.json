@@ -3,7 +3,7 @@
   "problem": "keccak-proving",
   "repository": "MuncleUscles/keccak-proving",
   "branch": "research",
-  "objective": "Prove verifiable improvements or mathematical lower bounds EXCLUSIVELY on the cost of proving 24-round Keccak-f[1600], pad10*1 keccak256, GF(2) RMFE binary-polynomial channel packing, and Keccak-specific GKR/sumcheck reductions for Ethereum over Lean 4.36.0, Mathlib, and the pinned Policy v7 stack. In-scope territory: (1) multiplicative (XOR/AND) circuit upper and lower bounds for 24-round Keccak-f[1600] and multi-block / 64-byte Merkle-node FIPS-202 pad10*1 keccak256 under explicit round-preserving cost models; (2) exact GF(2) / Polynomial (ZMod 2) Reverse Multiplication-Friendly Embedding (RMFE) width bounds d*(k) for packing binary Keccak product channels (leanVM#721, leanVM#529); and (3) >=128-bit soundness-backed sumcheck and GKR layer reductions specifically for the Keccak-f[1600] permutation (theta, rho, pi, chi, iota) and keccak_gkr witness tables. OUT OF SCOPE (must be rejected with accept: false; belongs to sibling tracks): generic leanVM or leanPCS infrastructure not specific to Keccak-f[1600] or binary RMFE packing—including WHIR folding (fold_row, novel_eval), generic multilinear polynomial helpers (padding_weight, eq tables, OOD), binary-tower GF(2^64)/GF(2^128) field arithmetic, Fiat-Shamir duplex transcripts, or zkDSL passes (belongs to verified-ethereum); hash-based signature schemes, OTS encodings, or signature QROM bounds (belongs to post-quantum-signatures); and Ethereum EL/CL protocol EIPs or EVM bytecode refinement (belongs to pq-evm-blueprints). Reject trivial single-step round-helper identities that do not advance a proving cost or soundness bound, sequential single-k RMFE slices, and timing-only claims.",
+  "objective": "Prove verifiable improvements or mathematical lower bounds EXCLUSIVELY on the cost and security of Keccak-f[1600] (>= 3-round intermediate lower-bound ladder rungs through full 24-round Keccak-f[1600]), pad10*1 keccak256 (including tight sponge indifferentiability), GF(2) RMFE binary-polynomial channel packing, and Keccak-specific GKR/sumcheck reductions for Ethereum over Lean 4.36.0, Mathlib, and the pinned Policy v7 stack. In-scope territory: (1) multiplicative (XOR/AND) circuit bounds for 24-round Keccak-f[1600] and multi-block / 64-byte Merkle-node FIPS-202 pad10*1 keccak256, intermediate multi-round (>= 3 rounds) AND-gate lower-bound ladder rungs (>= 1,650 / 1,800 / 2,400 / 3,200 ANDs via genuine algebraic rank, degree, or linear-invariance techniques), and tight EthLib keccak256 sponge indifferentiability bounds; (2) exact GF(2) / Polynomial (ZMod 2) RMFE width bounds d*(k) for binary Keccak channels (leanVM#721, leanVM#529); and (3) >=128-bit soundness-backed sumcheck and GKR layer reductions for Keccak-f[1600] and keccak_gkr witness tables. OUT OF SCOPE (reject accept: false): generic leanVM/leanPCS infrastructure not specific to Keccak-f[1600] or binary RMFE—WHIR folding, generic multilinear helpers (padding_weight, eq, OOD), binary-tower GF(2^64)/GF(2^128) ops, duplex transcripts, or zkDSL passes (verified-ethereum); signature schemes, OTS, or signature QROM (post-quantum-signatures); and EL/CL EIPs or EVM refinement (pq-evm-blueprints). Reject trivial round-helper identities, mechanical finite-subspace enlargement, sequential single-k RMFE slices, and timing-only claims.",
   "toolchain": "lean4:4.36.0",
   "allowed_axioms": [
     "propext",
@@ -66,6 +66,13 @@
       "title": "Two-Block pad10*1 EthLib keccak256 (200 B, 48 Rounds) Super-Output-Rank Circuit Lower Bound (>= 258 AND Gates)",
       "statement_hash": "13a4d4f5980ff4726d923675b887da226aa418cf3a9579bfd8fc6eb4d7e3442d",
       "bonus_points": 2000,
+      "reserve_bps": 4000
+    },
+    {
+      "id": "b2-keccak256-indifferentiable",
+      "title": "Tight Keccak-256 Sponge Indifferentiability Bound (EthLib Keccak256Indifferentiable, <= 12 * q^2 / 2^512)",
+      "statement_hash": "2d9078265c029bf36195744184c61b5131d7ad45ed162d9e12acbd09d9a84931",
+      "bonus_points": 3000,
       "reserve_bps": 4000
     }
   ]
