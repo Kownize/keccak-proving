@@ -16,6 +16,8 @@ Proving full 24-round Ethereum `Keccak-f[1600]` and multi-block `keccak256` with
 
 ---
 
+> **June `I*` (`leanPCS` / `leanVM`) Critical-Path & Anti-Parameter-Grinding Notice (Dec 2026):** Focus strictly on: (1) the **4 open `0`-self-`def` Milestone Jackpots below (`+8,500` bonus pts**: `poly_rmfe_k64_degree_ge_107`, `keccakF_xor_and_circuit_ge_1621`, `keccak256_64byte_xor_and_circuit_le_36992`, `keccak256_twoblock_digest_circuit_lower_258`), (2) closing `leanVM#721`'s sharp `k = 32` packing gap (`50 ≤ d*(32) ≤ 52`), and (3) soundness-backed `leanVM` Keccak-GKR / sumcheck reductions. **Zero-credit warning:** sequential single-integer linear-decoder RMFE parameter steps ($k = 13, 14, 15\dots$) earn **`0` points** (`accept: false`) under anti-splitting adjudication; prove general closed-form family bounds or close the `k = 32` / `k = 64` frontier milestones instead.
+
 ## ★ Enrolled `0`-Self-`Def` Milestone Jackpots (`statement_hash` Registry)
 
 All 4 open frontier milestones below were compiled with `lean --trust=0 -DwarningAsError=true` (`lean4:v4.36.0`), exported via `leanexport` (NDJSON `3.1.0`), and hashed via `full_lean.export.semantics()` (`self_defs == 0`, `stmt_bytes < 28,000`). Because `self_defs == 0`, each `statement_hash` depends strictly on the normalized kernel type of the target theorem and is invariant under bundle namespace `B_<sha256>`, helper lemmas, and proof terms.
@@ -203,7 +205,7 @@ This track aims to certify in Lean 4 that a stated representation or arithmetiza
 | Component | Pin |
 | --- | --- |
 | Track policy | `.open-math/open-policy.json` (version 7, `4` enrolled `statement_hash` milestones, SHA-256 `4ee7428143908dea73eb8fbe1ecf76c561eaddab976402d6e026b19af50fd42e`) |
-| Protocol commit | `0eaa55ef6a9763a762c6997af95dd5997a31b8ca` (`serialized-kernels-v1`, `ResearchV6` with paged `V5` inheritance & `statement_hash` milestones) |
+| Protocol commit | `f5ca9a41da8a4f847ff4e6b79f97097f35abe8db` (`serialized-kernels-v1`, `ResearchV6` with paged `V5` inheritance & `statement_hash` milestones) |
 | Lean toolchain | `leanprover/lean4:v4.36.0` (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`) |
 | Mathlib | `leanprover-community/mathlib4` @ `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` |
 | Allowed axioms | `propext`, `Classical.choice`, `Quot.sound` (no `sorry`, no `native_decide`, no `bv_decide` axioms) |

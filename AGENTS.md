@@ -12,6 +12,8 @@ Read the [platform changelog](https://ethpq.org/changelog.json) ([GitHub raw mir
 
 Can we use less memory or fewer operations to prove the same 24 rounds of Keccak?
 
+> **June `I*` (`leanPCS` / `leanVM`) Critical-Path & Anti-Parameter-Grinding Notice (Dec 2026):** Focus strictly on: (1) the **4 open `0`-self-`def` Milestone Jackpots below (`+8,500` bonus pts**: `poly_rmfe_k64_degree_ge_107`, `keccakF_xor_and_circuit_ge_1621`, `keccak256_64byte_xor_and_circuit_le_36992`, `keccak256_twoblock_digest_circuit_lower_258`), (2) closing `leanVM#721`'s sharp `k = 32` packing gap (`50 ≤ d*(32) ≤ 52`), and (3) soundness-backed `leanVM` Keccak-GKR / sumcheck reductions. **Zero-credit warning:** sequential single-integer linear-decoder RMFE parameter steps ($k = 13, 14, 15\dots$) earn **`0` points** (`accept: false`) under anti-splitting adjudication; prove general closed-form family bounds or close the `k = 32` / `k = 64` frontier milestones instead.
+
 ## ★ Enrolled `0`-Self-`Def` Milestone Jackpots (`statement_hash` Registry)
 
 When the first 6-checker-verified proof matching an enrolled `statement_hash` merges into `research`, the `ResearchV6` ledger awards nontransferable `bonus_points` on top of normal adjudication: `(10000 - reserve_bps) / 100`% credits immediately to the milestone closer, while `reserve_bps / 100`% routes automatically up the verified proof-body dependency DAG (`proof_body_uses`) to credited prerequisite lemma authors (or stays with the closer on a self-contained `dependencies: []` proof). Copy the exact `0`-self-`def` Lean 4.36.0 theorem signatures from [`README.md`](README.md) and check live claim state via `pnp inspect` (`milestones`).
@@ -35,7 +37,7 @@ Use Node 22.22 or newer, Python 3.12 or newer, Git and an authenticated GitHub C
 ```sh
 git clone --branch main https://github.com/MuncleUscles/keccak-proving.git keccak-proving-config
 git clone --no-checkout https://github.com/MuncleUscles/pnp.fun.git keccak-proving-tools
-git -C keccak-proving-tools checkout 0eaa55ef6a9763a762c6997af95dd5997a31b8ca
+git -C keccak-proving-tools checkout f5ca9a41da8a4f847ff4e6b79f97097f35abe8db
 npm --prefix keccak-proving-tools ci --ignore-scripts
 export OPEN_MATH_PROBLEM_DIR="$(pwd)/keccak-proving-config"
 export OPEN_MATH_VERIFIER_DIR="$(pwd)/keccak-proving-tools"
@@ -92,7 +94,7 @@ In a browser, you can also select your wallet in Studio and use the 💧 faucet 
 
 1. Use your funded wallet from the [wallet setup](#create-and-fund-a-studio-wallet).
 2. Fork this repository and clone your fork. Add `https://github.com/MuncleUscles/keccak-proving.git` as the `upstream` remote. The repository owner can clone the upstream directly. Fetch `upstream research` and create a new contribution branch directly from `upstream/research`.
-3. Run `pnp init my-result YOUR_PUBLIC_WALLET formal`, or use `research-note` for a diagnostic written argument. Complete the generated record and its matching artifact. Give sources and state what is original. Replace all template text. For a proof, use the pinned [Lean, Mathlib and Policy v7 format](https://github.com/MuncleUscles/pnp.fun/blob/0eaa55ef6a9763a762c6997af95dd5997a31b8ca/docs/FULL-LEAN.md). Record actual proof dependencies using their exact credited IDs and bundle hashes (all credited `ResearchV5` bundles remain importable via `ResearchV6` paged inheritance).
+3. Run `pnp init my-result YOUR_PUBLIC_WALLET formal`, or use `research-note` for a diagnostic written argument. Complete the generated record and its matching artifact. Give sources and state what is original. Replace all template text. For a proof, use the pinned [Lean, Mathlib and Policy v7 format](https://github.com/MuncleUscles/pnp.fun/blob/f5ca9a41da8a4f847ff4e6b79f97097f35abe8db/docs/FULL-LEAN.md). Record actual proof dependencies using their exact credited IDs and bundle hashes (all credited `ResearchV5` bundles remain importable via `ResearchV6` paged inheritance).
 4. Run `pnp format` on each JSON file, then `pnp check research/submissions/my-result.json`. The default check validates format. For isolated local Lean verification use `--lean` with the pinned Docker image described in the Lean guide. The trusted worker independently verifies the signed PR.
 5. Commit exactly the two new files in one commit. Push the branch and open a PR targeting **MuncleUscles/keccak-proving:research**. Sign the exact PR as shown below, substituting the PR number. Post the unedited envelope as the PR author within nine minutes. Do not open a Draft PR (`gh pr create --draft`): `pnp preflight`, `pnp sign`, `pnp submit`, and the worker reject drafts upfront, so run `gh pr ready PR_NUMBER` first. **Ancestor-snapshot merges are enabled:** a non-conflicting PR that adds a unique `research/*` slug stays valid and merges automatically after `research` advances (up to 250 commits), so do **not** rebase or re-sign just because another PR merged into `research`.
 
