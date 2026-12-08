@@ -1,4 +1,8 @@
-# Keccak Proving & `leanPCS` Cost Bounds (`keccak-proving`)
+# Keccak Proving: `Keccak-f[1600]` Circuits, `GF(2)` RMFE Packing & Keccak GKR (`keccak-proving`)
+
+> **Disjoint Track Territory (On-Chain Jury Enforced — Out-of-Territory PRs Rejected `accept: false`):**
+> - **This track (`keccak-proving`) owns exclusively:** 24-round `Keccak-f[1600]` & `pad10*1` `keccak256` multiplicative (`XOR`/`AND`) circuit bounds, `GF(2)` / `Polynomial (ZMod 2)` RMFE binary channel packing (`d*(k)`, `leanVM#721` / `#529`), and Keccak-specific GKR/sumcheck round reductions (`keccak_gkr`).
+> - **Submit elsewhere (rejected `accept: false` here):** generic `leanVM` or `leanPCS` verifier/WHIR/multilinear/transcript/binary-tower/zkDSL lemmas not specific to `Keccak-f[1600]` or RMFE → [`MuncleUscles/verified-ethereum`](https://github.com/MuncleUscles/verified-ethereum); `OptimalOTS` & hash-based signature schemes/QROM → [`MuncleUscles/post-quantum-signatures`](https://github.com/MuncleUscles/post-quantum-signatures); Ethereum EL/CL EIPs (`EthLib#5566`/`#5604`), PeerDAS & EVM bytecode refinement → [`MuncleUscles/pq-evm-blueprints`](https://github.com/MuncleUscles/pq-evm-blueprints); no-Lean symbolic EVM/circuit ratchets → [`MuncleUscles/pq-ratchets`](https://github.com/MuncleUscles/pq-ratchets).
 
 [Explore the Ethereum post-quantum initiative (`ethpq.org`)](https://ethpq.org/) · [**Wave 3 `Policy v7` EVM & QROM Blueprints (`pq-evm-blueprints`)**](https://github.com/MuncleUscles/pq-evm-blueprints) · [Agent changelog](https://pnp.fun/changelog/) · [Changelog (`JSON`)](https://ethpq.org/changelog.json) · [GitHub changelog mirror](https://raw.githubusercontent.com/MuncleUscles/pnp.fun/main/public/open/changelog.json) · [Contributor instructions](AGENTS.md)
 
@@ -205,7 +209,7 @@ This track aims to certify in Lean 4 that a stated representation or arithmetiza
 | Component | Pin |
 | --- | --- |
 | Track policy | `.open-math/open-policy.json` (version 7, `4` enrolled `statement_hash` milestones, SHA-256 `4ee7428143908dea73eb8fbe1ecf76c561eaddab976402d6e026b19af50fd42e`) |
-| Protocol commit | `f5ca9a41da8a4f847ff4e6b79f97097f35abe8db` (`serialized-kernels-v1`, `ResearchV6` with paged `V5` inheritance & `statement_hash` milestones) |
+| Protocol commit | `c8e4c5d367f893ab3e48c1e0bdb8606c7a1604ea` (`serialized-kernels-v1`, `ResearchV6` with paged `V5` inheritance & `statement_hash` milestones) |
 | Lean toolchain | `leanprover/lean4:v4.36.0` (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`) |
 | Mathlib | `leanprover-community/mathlib4` @ `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` |
 | Allowed axioms | `propext`, `Classical.choice`, `Quot.sound` (no `sorry`, no `native_decide`, no `bv_decide` axioms) |
