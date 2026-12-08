@@ -38,5 +38,35 @@
       "commit": "7f64d8b21a0e52d5f84b1a9477e9e65e44edf429"
     }
   ],
-  "checker": "serialized-kernels-v1"
+  "checker": "serialized-kernels-v1",
+  "milestones": [
+    {
+      "id": "keccak-poly-rmfe-k64-lower-107",
+      "title": "k = 64 GF(2) Unreduced Polynomial RMFE Width Lower Bound (d >= 107 over Polynomial (ZMod 2))",
+      "statement_hash": "c101e11e1900ff4e909654e922f2cbd034d0dbed336388aefbe49f72891a6504",
+      "bonus_points": 2200,
+      "reserve_bps": 4000
+    },
+    {
+      "id": "keccak-f1600-24r-circuit-lower-1621",
+      "title": "24-Round EthLib Keccak-f[1600] XOR-AND Multiplicative Complexity Lower Bound (>= 1,621 AND Gates)",
+      "statement_hash": "c84700c9a1ce8ae8e338daf53915652ef51dc869059a9a792951bd7bc859708a",
+      "bonus_points": 2500,
+      "reserve_bps": 4000
+    },
+    {
+      "id": "keccak256-64byte-merkle-circuit-upper-36992",
+      "title": "64-Byte Merkle-Node EthLib keccak256 XOR-AND Circuit Upper Bound (<= 36,992 AND Gates)",
+      "statement_hash": "ff5316958254879ccdf2793e69469a1c1fdc4928a236f874b70f85096098748e",
+      "bonus_points": 1800,
+      "reserve_bps": 4000
+    },
+    {
+      "id": "keccak256-twoblock-digest-circuit-lower-258",
+      "title": "Two-Block pad10*1 EthLib keccak256 (200 B, 48 Rounds) Super-Output-Rank Circuit Lower Bound (>= 258 AND Gates)",
+      "statement_hash": "13a4d4f5980ff4726d923675b887da226aa418cf3a9579bfd8fc6eb4d7e3442d",
+      "bonus_points": 2000,
+      "reserve_bps": 4000
+    }
+  ]
 }

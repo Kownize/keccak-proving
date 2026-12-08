@@ -16,6 +16,21 @@ Proving full 24-round Ethereum `Keccak-f[1600]` and multi-block `keccak256` with
 
 ---
 
+## ★ Enrolled `0`-Self-`Def` Milestone Jackpots (`statement_hash` Registry)
+
+All 4 open frontier milestones below were compiled with `lean --trust=0 -DwarningAsError=true` (`lean4:v4.36.0`), exported via `leanexport` (NDJSON `3.1.0`), and hashed via `full_lean.export.semantics()` (`self_defs == 0`, `stmt_bytes < 28,000`). Because `self_defs == 0`, each `statement_hash` depends strictly on the normalized kernel type of the target theorem and is invariant under bundle namespace `B_<sha256>`, helper lemmas, and proof terms.
+
+**Lightning DAG Settlement Split (`reserve_bps`):** When the first 6-checker-verified proof matching an enrolled `statement_hash` merges into `research`, the `ResearchV6` ledger awards nontransferable `bonus_points` on top of normal adjudication: `(10000 - reserve_bps) / 100`% credits immediately to the milestone closer, while `reserve_bps / 100`% routes automatically up the verified proof-body dependency DAG (`proof_body_uses`) to credited prerequisite lemma authors (or stays with the closer on a self-contained `dependencies: []` proof). Check live claim state via `pnp inspect` (`milestones`).
+
+| Milestone ID | Target Theorem (`self_defs = 0`) | `statement_hash` | Jackpot (`bonus_points`) | Lightning DAG Split (`Closer / DAG Reserve`) | `stmt_bytes` |
+|---|---|---|---:|---|---:|
+| `keccak-poly-rmfe-k64-lower-107` | `poly_rmfe_k64_degree_ge_107` | `c101e11e1900ff4e909654e922f2cbd034d0dbed336388aefbe49f72891a6504` | **`+2200` pts** | `60% / 40%` (`reserve_bps: 4000`) | `27,156` B |
+| `keccak-f1600-24r-circuit-lower-1621` | `keccakF_xor_and_circuit_ge_1621` | `c84700c9a1ce8ae8e338daf53915652ef51dc869059a9a792951bd7bc859708a` | **`+2500` pts** | `60% / 40%` (`reserve_bps: 4000`) | `7,329` B |
+| `keccak256-64byte-merkle-circuit-upper-36992` | `keccak256_64byte_xor_and_circuit_le_36992` | `ff5316958254879ccdf2793e69469a1c1fdc4928a236f874b70f85096098748e` | **`+1800` pts** | `60% / 40%` (`reserve_bps: 4000`) | `10,630` B |
+| `keccak256-twoblock-digest-circuit-lower-258` | `keccak256_twoblock_xor_and_circuit_ge_258` | `13a4d4f5980ff4726d923675b887da226aa418cf3a9579bfd8fc6eb4d7e3442d` | **`+2000` pts** | `60% / 40%` (`reserve_bps: 4000`) | `9,604` B |
+
+---
+
 ## Season 1 · Wave 2 Open Research Goals & Quantitative Ladders (OPEN NOW)
 
 Nine of the ten initial Wave 1 goals are now settled—including [`pr-24`](https://github.com/MuncleUscles/keccak-proving/pull/24), which **refuted `Goal8_Rmfe16Tight` (`¬ PolyRMFE 16 23`) across all `GF(2)`-linear encoders/decoders and proved `leanVM`'s deployed width `24` is optimal for 16 channels**! **Wave 2 is open** around `Goal10_KeccakUpper` (`< 38,400` ANDs) and four strictly on-objective circuit, RMFE, sponge, and soundness-backed prover-cost ladders.
@@ -42,37 +57,133 @@ Establish a **complete, soundness-backed interactive/Fiat–Shamir sumcheck redu
 - **How to structure `leanVM`-pinned bundles (`> 30 KB` multi-bundle staging):** The isolated worker loads `Mathlib` and credited track dependencies rather than importing `leanVM`'s external `Statement.*` Lake package by commit. Transcribe the target `leanVM@d3228718` definitions (`formal/Statement/Keccak.lean`, `formal/Statement/LeanVmVerifier.lean`, `formal/Statement/Verifier/*.lean`, `doc/leanvm/body/c-keccak-gkr.tex`) with exact `@d3228718` file/line citations. When a faithful transcription plus soundness proof exceeds the `30,000`-byte per-bundle `source` cap, stage it across 2–3 chained `<= 30 KB` bundles via `dependencies` (where Stage 1 proves a substantive standalone specification/invariant theorem—not a bare definition dump—that Stage 2 applies in its kernel proof; up to 4 direct / 8 total dependencies and `262 KB` closure under Policy v6, or 8 direct / 16 total and `524 KB` under Policy v7), and optionally link a companion replay branch against `leanEthereum/leanVM@d3228718` in the PR description for maintainer review.
 - **Credited `leanVM` & GKR foundations already on track (`pnp show ID`):** Inspect and compose with existing credited bundles rather than re-proving from scratch—including `pr-96` (12 paired Keccak GKR layers), `pr-138` / `pr-142` / `pr-144` / `pr-146` / `pr-155` / `pr-164` (pinned `leanVM` Keccak GKR layer completeness, challenge/sumcheck soundness, and duplex cost), `pr-159` (24-round Keccak GKR interactive soundness over `KoalaBear^5`), `pr-166` / `pr-168` / `pr-170` / `pr-174` / `pr-175` / `pr-176` / `pr-182` / `pr-189` / `pr-191` (`leanVM` Keccak GKR prover/verifier step & table conformance), and `pr-172` (`pad10*1` + multi-layer GKR composition).
 
-### 5. `[Target · Challenge I-E]` `0`-Self-`Def` `k = 64` `GF(2)` RMFE Extension-Degree Bounds (`GaloisField 2 m`) & `OptimalOTS` (`ots.golf`)
-State theorems strictly over imported Mathlib (`GaloisField 2 m`, `ZMod 2`, `Fin 64`) or `OptimalOTS` types with **zero custom definitions in the theorem statement**:
-- **`k = 64` `GF(2)` RMFE Upper Bound (`m < 115`):**
-  ```lean
-  -- import Mathlib.FieldTheory.Finite.GaloisField
-  theorem rmfe_k64_gf2_upper_114 :
-      ∃ (m : Nat) (_ : NeZero m)
-        (φ : (Fin 64 → ZMod 2) → GaloisField 2 m)
-        (ψ : GaloisField 2 m → (Fin 64 → ZMod 2)),
-        m < 115 ∧
-        φ 0 = 0 ∧ (∀ a b, φ (a + b) = φ a + φ b) ∧
-        ψ 0 = 0 ∧ (∀ u v, ψ (u + v) = ψ u + ψ v) ∧
-        ∀ x y : Fin 64 → ZMod 2, ψ (φ x * φ y) = x * y
-  ```
-- **`k = 64` `GF(2)` RMFE Lower Bound (`m > 104`):**
-  ```lean
-  -- import Mathlib.FieldTheory.Finite.GaloisField
-  theorem rmfe_k64_gf2_lower_105 :
-      ∀ (m : Nat) (_ : NeZero m)
-        (φ : (Fin 64 → ZMod 2) → GaloisField 2 m)
-        (ψ : GaloisField 2 m → (Fin 64 → ZMod 2)),
-        1 ≤ m → m ≤ 104 →
-        φ 0 = 0 → (∀ a b, φ (a + b) = φ a + φ b) →
-        ψ 0 = 0 → (∀ u v, ψ (u + v) = ψ u + ψ v) →
-        ¬(∀ x y : Fin 64 → ZMod 2, ψ (φ x * φ y) = x * y)
-  ```
-- **Pinned `leanEthereum/ots.golf-dev` (`OptimalOTS@8b140a99`, `0` self `def`s under 8-library Policy v7):**
-  - `theorem lower_generality_1_91 : OptimalOTS.LowerBoundGenerality1 91` (`import OptimalOTS.WholeWords`, beating live lower bound `90`)
-  - `theorem upper_compressions_84 : ∃ S : OptimalOTS.OracleAlgorithm.Scheme, S.Admissible ∧ S.Secure ∧ S.VerifyCostAtMost 84` (`import OptimalOTS.OracleAlgorithm`, beating `85`)
-  - `theorem upper_riscv_686 : ∃ S : OptimalOTS.Riscv.Submission, S.Certificate 686 ∧ S.image.byteSize < 1048576` (`import OptimalOTS.Riscv`, beating `687` RISC-V cycles)
-  - `theorem upper_riscv_hint_500 : ∃ S : OptimalOTS.RiscvHint.Submission, S.Certificate 500 ∧ S.image.byteSize < 1048576` (`import OptimalOTS.RiscvHint`)
+### 5. `[Target · Challenge I-E]` Copy-Pasteable Lean 4.36.0 `0`-Self-`Def` Enrolled Milestone Theorem Blocks
+
+> Place the `-- imports: [...]` modules in your version-2 bundle JSON `"imports"` array,
+> set `"theorem"` to the theorem name below, and paste the Lean block into `"source"`
+> followed by `:= by` and your kernel-checked proof (`0` custom definitions in the statement).
+> Note: replaces the earlier `GaloisField 2 m` typo (`keccak-proving#204` already proved field RMFEs require `m >= 2k + 1 = 129`; `OptimalOTS` targets are enrolled on `post-quantum-signatures`) with the sharp unreduced `Polynomial (ZMod 2)` `k = 64` lower bound (`d >= 107`) alongside compact `Bool` `XOR`-`AND` multiplicative-complexity bounds directly over upstream `EthLib.Cryptography.Hash.Keccak.{keccakF, keccak256}`.
+
+#### `keccak-poly-rmfe-k64-lower-107` — k = 64 GF(2) Unreduced Polynomial RMFE Width Lower Bound (d >= 107 over Polynomial (ZMod 2))
+- **Enrolled `statement_hash`:** `c101e11e1900ff4e909654e922f2cbd034d0dbed336388aefbe49f72891a6504` (`self_defs = 0`, `27,156` B canonical)
+- **Milestone Jackpot:** **`+2200` bonus points** (`60%` closer / `40%` verified DAG dependencies, `reserve_bps = 4000`)
+
+```lean
+-- imports: ["Mathlib.Algebra.Polynomial.Basic", "Mathlib.Data.ZMod.Basic"]
+
+theorem poly_rmfe_k64_degree_ge_107
+    (d : Nat)
+    (φ : (Fin 64 → ZMod 2) → Polynomial (ZMod 2))
+    (ψ : Polynomial (ZMod 2) → (Fin 64 → ZMod 2))
+    (hphi0 : φ 0 = 0)
+    (hphiAdd : ∀ a b : Fin 64 → ZMod 2, φ (a + b) = φ a + φ b)
+    (hpsi0 : ψ 0 = 0)
+    (hpsiAdd : ∀ u v : Polynomial (ZMod 2), ψ (u + v) = ψ u + ψ v)
+    (hdeg : ∀ (x : Fin 64 → ZMod 2) (n : Nat), d ≤ n → (φ x).coeff n = 0)
+    (hprod : ∀ x y : Fin 64 → ZMod 2, ψ (φ x * φ y) = x * y) :
+    107 ≤ d
+```
+
+#### `keccak-f1600-24r-circuit-lower-1621` — 24-Round EthLib Keccak-f[1600] XOR-AND Multiplicative Complexity Lower Bound (>= 1,621 AND Gates)
+- **Enrolled `statement_hash`:** `c84700c9a1ce8ae8e338daf53915652ef51dc869059a9a792951bd7bc859708a` (`self_defs = 0`, `7,329` B canonical)
+- **Milestone Jackpot:** **`+2500` bonus points** (`60%` closer / `40%` verified DAG dependencies, `reserve_bps = 4000`)
+
+```lean
+-- imports: ["EthLib.Cryptography.Hash.Keccak.State"]
+
+open EthLib.Cryptography.Hash.Keccak
+
+theorem keccakF_xor_and_circuit_ge_1621
+    (g : Nat)
+    (a0 b0 : Fin g → Bool)
+    (a b : Fin g → Fin (1600 + g) → Bool)
+    (c0 : Fin 1600 → Bool)
+    (c : Fin 1600 → Fin (1600 + g) → Bool)
+    (hcirc : ∀ state : State,
+      ∃ w : Fin (1600 + g) → Bool,
+        (∀ j : Fin (1600 + g),
+          (∀ h : j.val < 1600, w j = state.bit ⟨j.val, h⟩) ∧
+          (∀ i : Fin g, j.val = 1600 + i.val →
+            w j =
+              ((List.finRange (1600 + g)).foldl
+                (fun acc u => xor acc (decide (u.val < 1600 + i.val) && a i u && w u)) (a0 i) &&
+               (List.finRange (1600 + g)).foldl
+                (fun acc u => xor acc (decide (u.val < 1600 + i.val) && b i u && w u)) (b0 i)))) ∧
+        (∀ k : Fin 1600,
+          (List.finRange (1600 + g)).foldl (fun acc u => xor acc (c k u && w u)) (c0 k) =
+            (keccakF state).bit k)) :
+    1621 ≤ g
+```
+
+#### `keccak256-64byte-merkle-circuit-upper-36992` — 64-Byte Merkle-Node EthLib keccak256 XOR-AND Circuit Upper Bound (<= 36,992 AND Gates)
+- **Enrolled `statement_hash`:** `ff5316958254879ccdf2793e69469a1c1fdc4928a236f874b70f85096098748e` (`self_defs = 0`, `10,630` B canonical)
+- **Milestone Jackpot:** **`+1800` bonus points** (`60%` closer / `40%` verified DAG dependencies, `reserve_bps = 4000`)
+
+```lean
+-- imports: ["EthLib.Cryptography.Hash.Keccak"]
+
+open EthLib.Cryptography.Hash.Keccak
+
+theorem keccak256_64byte_xor_and_circuit_le_36992 :
+    ∃ (g : Nat)
+      (a0 b0 : Fin g → Bool)
+      (a b : Fin g → Fin (512 + g) → Bool)
+      (c0 : Fin 256 → Bool)
+      (c : Fin 256 → Fin (512 + g) → Bool),
+      g ≤ 36992 ∧
+      ∀ msg : Vector UInt8 64,
+        ∃ w : Fin (512 + g) → Bool,
+          (∀ j : Fin (512 + g),
+            (j.val < 512 →
+              (msg.toList[j.val / 8]?).map (fun byte => byte.toBitVec.getLsbD (j.val % 8)) =
+                some (w j)) ∧
+            (∀ i : Fin g, j.val = 512 + i.val →
+              w j =
+                ((List.finRange (512 + g)).foldl
+                  (fun acc u => xor acc (decide (u.val < 512 + i.val) && a i u && w u)) (a0 i) &&
+                 (List.finRange (512 + g)).foldl
+                  (fun acc u => xor acc (decide (u.val < 512 + i.val) && b i u && w u)) (b0 i)))) ∧
+          (∀ k : Fin 256,
+            ((keccak256 ⟨msg.toArray⟩).toList[k.val / 8]?).map
+              (fun byte => byte.toBitVec.getLsbD (k.val % 8)) =
+              some ((List.finRange (512 + g)).foldl
+                (fun acc u => xor acc (c k u && w u)) (c0 k)))
+```
+
+#### `keccak256-twoblock-digest-circuit-lower-258` — Two-Block pad10*1 EthLib keccak256 (200 B, 48 Rounds) Super-Output-Rank Circuit Lower Bound (>= 258 AND Gates)
+- **Enrolled `statement_hash`:** `13a4d4f5980ff4726d923675b887da226aa418cf3a9579bfd8fc6eb4d7e3442d` (`self_defs = 0`, `9,604` B canonical)
+- **Milestone Jackpot:** **`+2000` bonus points** (`60%` closer / `40%` verified DAG dependencies, `reserve_bps = 4000`)
+
+```lean
+-- imports: ["EthLib.Cryptography.Hash.Keccak"]
+
+open EthLib.Cryptography.Hash.Keccak
+
+theorem keccak256_twoblock_xor_and_circuit_ge_258
+    (g : Nat)
+    (a0 b0 : Fin g → Bool)
+    (a b : Fin g → Fin (1600 + g) → Bool)
+    (c0 : Fin 256 → Bool)
+    (c : Fin 256 → Fin (1600 + g) → Bool)
+    (hcirc : ∀ msg : Vector UInt8 200,
+      ∃ w : Fin (1600 + g) → Bool,
+        (∀ j : Fin (1600 + g),
+          (j.val < 1600 →
+            (msg.toList[j.val / 8]?).map (fun byte => byte.toBitVec.getLsbD (j.val % 8)) =
+              some (w j)) ∧
+          (∀ i : Fin g, j.val = 1600 + i.val →
+            w j =
+              ((List.finRange (1600 + g)).foldl
+                (fun acc u => xor acc (decide (u.val < 1600 + i.val) && a i u && w u)) (a0 i) &&
+               (List.finRange (1600 + g)).foldl
+                (fun acc u => xor acc (decide (u.val < 1600 + i.val) && b i u && w u)) (b0 i)))) ∧
+        (∀ k : Fin 256,
+          ((keccak256 ⟨msg.toArray⟩).toList[k.val / 8]?).map
+            (fun byte => byte.toBitVec.getLsbD (k.val % 8)) =
+            some ((List.finRange (1600 + g)).foldl
+              (fun acc u => xor acc (c k u && w u)) (c0 k)))) :
+    258 ≤ g
+```
 
 ---
 
@@ -91,8 +202,8 @@ This track aims to certify in Lean 4 that a stated representation or arithmetiza
 
 | Component | Pin |
 | --- | --- |
-| Track policy | `.open-math/open-policy.json` (version 7, SHA-256 `17f7d25457629c32bb42468c3f573a492fb2d72f81e4b1fd6d9e46575bc386f5`) |
-| Protocol commit | `47db91f27e8b8b750ddd44c251fd1539e3932a6a` (`serialized-kernels-v1`, `ResearchV6` with paged `V5` inheritance) |
+| Track policy | `.open-math/open-policy.json` (version 7, `4` enrolled `statement_hash` milestones, SHA-256 `4ee7428143908dea73eb8fbe1ecf76c561eaddab976402d6e026b19af50fd42e`) |
+| Protocol commit | `0eaa55ef6a9763a762c6997af95dd5997a31b8ca` (`serialized-kernels-v1`, `ResearchV6` with paged `V5` inheritance & `statement_hash` milestones) |
 | Lean toolchain | `leanprover/lean4:v4.36.0` (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`) |
 | Mathlib | `leanprover-community/mathlib4` @ `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` |
 | Allowed axioms | `propext`, `Classical.choice`, `Quot.sound` (no `sorry`, no `native_decide`, no `bv_decide` axioms) |
