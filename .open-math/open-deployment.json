@@ -14,8 +14,8 @@
   "verifierAppId": 15368,
   "policyHash": "cd01845e6b488e69eead4c5a70610d00a97b0235ec6b57873ded7290c9ee285c",
   "contract": "0x5c9f2B131E83bA4C9E55574289dD4bDCDDc61140",
-  "codeHash": "eb54fa8a7e556c13b9631e8bc76a4432fc83d8f4b0a9a452c5ce1d58c3a09c93",
-  "protocolCommit": "bbc8ea8ac7a7b9c856eaedb01a9b18baa63c4c0a",
+  "codeHash": "e13e82ed2c6fa08b2d47f64ba0a8fc8a31a227e13943d1925727033cc68b962d",
+  "protocolCommit": "18e5ad97b9a5085442fc4f6fd7dc2630a5edb32d",
   "deploymentTx": "0xe02e3930b761cabdfe391e31d47a383dabae537e3fc4de9debdc4ddbd7865872",
   "legacyLedgers": [],
   "pagedPredecessor": {
